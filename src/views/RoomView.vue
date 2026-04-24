@@ -119,22 +119,23 @@ const roomId = computed(() => route.params.id as string)
 const mockRoom: Room = {
   id: 'room_test',
   name: '新手训练场',
-  host: '小明',
-  hostId: 'player_101',
+  host: '我',
+  hostId: 'player_local',
   maxPlayers: 8,
   currentPlayers: 3,
   isPrivate: false,
   players: [
+    { id: 'player_local', name: '我', avatar: 'default', isReady: true },
     { id: 'player_101', name: '小明', avatar: 'default', isReady: true },
-    { id: 'player_local', name: '我', avatar: 'default', isReady: false },
-    { id: 'player_102', name: '小红', avatar: 'default', isReady: false }
+    { id: 'player_102', name: '小红', avatar: 'default', isReady: true }
   ],
   isGameStarted: false
 }
 
 const room = ref<Room | null>({ ...mockRoom })
 const myName = ref('我')
-const isReady = ref(false)
+const myPlayer = computed(() => room.value?.players.find(p => p.id === 'player_local'))
+const isReady = computed(() => myPlayer.value?.isReady || false)
 const chatInput = ref('')
 const chatMessages = ref<{ sender: string; text: string; timestamp: number }[]>([])
 
@@ -165,14 +166,11 @@ function leaveRoom() {
 function toggleReady() {
   if (!room.value) return
   
-  isReady.value = !isReady.value
-  
-  const myPlayer = room.value.players.find(p => p.id === 'player_local')
-  if (myPlayer) {
-    myPlayer.isReady = isReady.value
+  const player = room.value.players.find(p => p.id === 'player_local')
+  if (player) {
+    player.isReady = !player.isReady
+    addChatMessage('系统', `我 ${player.isReady ? '已准备' : '取消准备'}`)
   }
-  
-  addChatMessage('系统', `我 ${isReady.value ? '已准备' : '取消准备'}`)
 }
 
 function startGame() {

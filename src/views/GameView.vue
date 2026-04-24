@@ -387,7 +387,7 @@ async function runBattle() {
   while (!isFinished && gameStore.battleState) {
     const result = battleService.processTick(playerUnits, enemyUnits)
     
-    if (gameState.value.battleLog.push(...result.logs)
+    gameState.value.battleLog.push(...result.logs)
     
     isFinished = result.isFinished
     

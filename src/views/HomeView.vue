@@ -30,9 +30,70 @@
         <button @click="viewLeaderboard" class="btn btn-small">
           🏆 排行榜
         </button>
-        <button class="btn btn-small">
+        <button @click="showGameInstructions = true" class="btn btn-small">
           📖 游戏说明
         </button>
+      </div>
+    </div>
+    
+    <div class="modal-overlay" v-if="showGameInstructions" @click="showGameInstructions = false">
+      <div class="modal-content" @click.stop>
+        <div class="modal-header">
+          <h2>📖 游戏说明</h2>
+          <button class="btn-close" @click="showGameInstructions = false">✕</button>
+        </div>
+        <div class="modal-body">
+          <div class="instruction-section">
+            <h3>🎮 基本玩法</h3>
+            <ul>
+              <li>在商店购买宝可梦棋子</li>
+              <li>将棋子放置到棋盘上</li>
+              <li>相同3个1星棋子可以合成2星，3个2星合成3星</li>
+              <li>准备阶段布置阵容，战斗阶段自动战斗</li>
+            </ul>
+          </div>
+          
+          <div class="instruction-section">
+            <h3>💰 金币系统</h3>
+            <ul>
+              <li>每回合基础获得5金币</li>
+              <li>利息：每10金币每回合获得1金币利息（最高10金币）</li>
+              <li>连胜/连败奖励：连续2回合以上获得额外金币</li>
+              <li>刷新商店需要2金币</li>
+            </ul>
+          </div>
+          
+          <div class="instruction-section">
+            <h3>⚔️ 属性克制</h3>
+            <ul>
+              <li>🔥 火克草、冰、虫、钢</li>
+              <li>💧 水克火、地面、岩石</li>
+              <li>🌿 草克水、地面、岩石</li>
+              <li>⚡ 电克水、飞行</li>
+              <li>克制造成1.5倍伤害，被克制造成0.5倍伤害</li>
+            </ul>
+          </div>
+          
+          <div class="instruction-section">
+            <h3>🌟 羁绊系统</h3>
+            <ul>
+              <li>激活特定数量的同羁绊宝可梦获得加成</li>
+              <li>御三家：2/4/6只激活不同等级加成</li>
+              <li>传说宝可梦：2/4只激活强力加成</li>
+              <li>查看左侧面板了解当前激活的羁绊</li>
+            </ul>
+          </div>
+          
+          <div class="instruction-section">
+            <h3>❤️ 血量与淘汰</h3>
+            <ul>
+              <li>初始100点血量</li>
+              <li>战斗失败时根据敌方存活单位扣血</li>
+              <li>血量归0时被淘汰</li>
+              <li>坚持到最后的玩家获胜</li>
+            </ul>
+          </div>
+        </div>
       </div>
     </div>
     
@@ -52,6 +113,7 @@ const router = useRouter()
 const gameStore = useGameStore()
 
 const playerName = ref('训练师')
+const showGameInstructions = ref(false)
 
 function startSinglePlayer() {
   gameStore.resetGame()
@@ -252,6 +314,120 @@ function viewLeaderboard() {
   }
   to {
     transform: rotate(360deg);
+  }
+}
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: fadeIn 0.3s ease;
+}
+
+.modal-content {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  border-radius: 15px;
+  width: 90%;
+  max-width: 700px;
+  max-height: 85vh;
+  overflow-y: auto;
+  border: 3px solid rgba(255, 203, 5, 0.5);
+  animation: slideUp 0.3s ease;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 25px;
+  border-bottom: 2px solid rgba(255, 203, 5, 0.3);
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 15px 15px 0 0;
+}
+
+.modal-header h2 {
+  color: #ffcb05;
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.btn-close {
+  background: rgba(239, 68, 68, 0.3);
+  border: 2px solid #ef4444;
+  border-radius: 50%;
+  width: 35px;
+  height: 35px;
+  color: #ef4444;
+  font-size: 1.2rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.btn-close:hover {
+  background: rgba(239, 68, 68, 0.5);
+}
+
+.modal-body {
+  padding: 25px;
+}
+
+.instruction-section {
+  margin-bottom: 25px;
+  padding: 15px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+  border-left: 4px solid #ffcb05;
+}
+
+.instruction-section:last-child {
+  margin-bottom: 0;
+}
+
+.instruction-section h3 {
+  color: #ffcb05;
+  margin: 0 0 12px 0;
+  font-size: 1.15rem;
+}
+
+.instruction-section ul {
+  margin: 0;
+  padding-left: 20px;
+  color: #e0e0e0;
+  line-height: 1.8;
+}
+
+.instruction-section li {
+  margin-bottom: 5px;
+  font-size: 0.95rem;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 </style>

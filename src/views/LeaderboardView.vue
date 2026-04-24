@@ -124,10 +124,10 @@ const activeTab = ref('current')
 
 const currentPlayerId = ref('player_1')
 
-const mockLeaderboard: LeaderboardEntry[] = [
+const mockCurrentGameLeaderboard: LeaderboardEntry[] = [
   { rank: 1, playerName: '冠军训练师', playerId: 'player_101', avatar: 'default', hp: 100, maxHp: 100, gold: 150, level: 8, wins: 12, losses: 2, isAlive: true },
   { rank: 2, playerName: '宝可梦大师', playerId: 'player_102', avatar: 'default', hp: 85, maxHp: 100, gold: 120, level: 7, wins: 10, losses: 3, isAlive: true },
-  { rank: 3, playerName: '小智', playerId: 'player_103', avatar: 'default', hp: 60, maxHp: 100, gold: 90, level: 6, wins: 8, losses: 5, isAlive: true },
+  { rank: 3, playerName: '小智', playerId: 'player_1', avatar: 'default', hp: 60, maxHp: 100, gold: 90, level: 6, wins: 8, losses: 5, isAlive: true },
   { rank: 4, playerName: '小霞', playerId: 'player_104', avatar: 'default', hp: 45, maxHp: 100, gold: 70, level: 5, wins: 7, losses: 6, isAlive: true },
   { rank: 5, playerName: '小刚', playerId: 'player_105', avatar: 'default', hp: 30, maxHp: 100, gold: 50, level: 5, wins: 6, losses: 7, isAlive: true },
   { rank: 6, playerName: '小茂', playerId: 'player_106', avatar: 'default', hp: 0, maxHp: 100, gold: 0, level: 4, wins: 5, losses: 8, isAlive: false, eliminatedRound: 15 },
@@ -135,7 +135,37 @@ const mockLeaderboard: LeaderboardEntry[] = [
   { rank: 8, playerName: '大木博士', playerId: 'player_108', avatar: 'default', hp: 0, maxHp: 100, gold: 0, level: 3, wins: 3, losses: 10, isAlive: false, eliminatedRound: 10 }
 ]
 
-const leaderboard = ref<LeaderboardEntry[]>([...mockLeaderboard])
+const mockGlobalLeaderboard: LeaderboardEntry[] = [
+  { rank: 1, playerName: '传说玩家', playerId: 'global_1', avatar: 'default', hp: 100, maxHp: 100, gold: 9999, level: 9, wins: 999, losses: 10, isAlive: true },
+  { rank: 2, playerName: '不败王者', playerId: 'global_2', avatar: 'default', hp: 100, maxHp: 100, gold: 8500, level: 9, wins: 850, losses: 50, isAlive: true },
+  { rank: 3, playerName: '宝可梦之神', playerId: 'global_3', avatar: 'default', hp: 100, maxHp: 100, gold: 7000, level: 9, wins: 700, losses: 100, isAlive: true },
+  { rank: 4, playerName: '策略大师', playerId: 'global_4', avatar: 'default', hp: 100, maxHp: 100, gold: 6500, level: 8, wins: 650, losses: 120, isAlive: true },
+  { rank: 5, playerName: '运气王', playerId: 'global_5', avatar: 'default', hp: 100, maxHp: 100, gold: 5500, level: 8, wins: 550, losses: 150, isAlive: true },
+  { rank: 6, playerName: '新手战神', playerId: 'global_6', avatar: 'default', hp: 100, maxHp: 100, gold: 4500, level: 8, wins: 450, losses: 200, isAlive: true },
+  { rank: 7, playerName: '快乐玩家', playerId: 'global_7', avatar: 'default', hp: 100, maxHp: 100, gold: 3500, level: 7, wins: 350, losses: 250, isAlive: true },
+  { rank: 8, playerName: '学习中', playerId: 'global_8', avatar: 'default', hp: 100, maxHp: 100, gold: 2500, level: 7, wins: 250, losses: 300, isAlive: true }
+]
+
+const mockSeasonLeaderboard: LeaderboardEntry[] = [
+  { rank: 1, playerName: '本赛季MVP', playerId: 'season_1', avatar: 'default', hp: 100, maxHp: 100, gold: 5000, level: 9, wins: 500, losses: 50, isAlive: true },
+  { rank: 2, playerName: '冲分达人', playerId: 'season_2', avatar: 'default', hp: 100, maxHp: 100, gold: 4200, level: 9, wins: 420, losses: 80, isAlive: true },
+  { rank: 3, playerName: '上分机器', playerId: 'season_3', avatar: 'default', hp: 100, maxHp: 100, gold: 3800, level: 8, wins: 380, losses: 100, isAlive: true },
+  { rank: 4, playerName: '技术流', playerId: 'season_4', avatar: 'default', hp: 100, maxHp: 100, gold: 3200, level: 8, wins: 320, losses: 120, isAlive: true },
+  { rank: 5, playerName: '稳定上分', playerId: 'season_5', avatar: 'default', hp: 100, maxHp: 100, gold: 2800, level: 8, wins: 280, losses: 150, isAlive: true },
+  { rank: 6, playerName: '偶尔翻车', playerId: 'season_6', avatar: 'default', hp: 100, maxHp: 100, gold: 2200, level: 7, wins: 220, losses: 180, isAlive: true },
+  { rank: 7, playerName: '娱乐玩家', playerId: 'season_7', avatar: 'default', hp: 100, maxHp: 100, gold: 1500, level: 7, wins: 150, losses: 200, isAlive: true },
+  { rank: 8, playerName: '新手上路', playerId: 'season_8', avatar: 'default', hp: 100, maxHp: 100, gold: 800, level: 6, wins: 80, losses: 250, isAlive: true }
+]
+
+const leaderboardData: { [key: string]: LeaderboardEntry[] } = {
+  current: mockCurrentGameLeaderboard,
+  global: mockGlobalLeaderboard,
+  season: mockSeasonLeaderboard
+}
+
+const leaderboard = computed(() => {
+  return leaderboardData[activeTab.value] || mockCurrentGameLeaderboard
+})
 
 const topThreePlayers = computed(() => {
   return leaderboard.value.slice(0, 3)
