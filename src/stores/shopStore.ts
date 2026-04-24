@@ -137,6 +137,10 @@ export const useShopStore = defineStore('shop', () => {
     return true
   }
 
+  function canRefresh(): boolean {
+    return gameStore.gameState.phase === 'prepare'
+  }
+
   function payToRefresh(): boolean {
     const cost = gameStore.getRefreshCost()
     if (!gameStore.spendGold(cost)) return false
@@ -175,6 +179,7 @@ export const useShopStore = defineStore('shop', () => {
     selectRandomRarity,
     selectRandomPokemon,
     refreshShop,
+    canRefresh,
     canBuy,
     buyUnit,
     buyAndReplace,
